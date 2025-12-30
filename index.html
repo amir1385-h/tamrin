@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>TNB Simulation</title>
+<style>
+  body {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    perspective: 800px;
+  }
+
+  .scene {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    transform-style: preserve-3d;
+    animation: rotate 10s linear infinite;
+  }
+
+  .point {
+    position: absolute;
+    left: 150px;
+    top: 150px;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+  }
+
+  .vec {
+    position: absolute;
+    width: 80px;
+    height: 4px;
+    transform-origin: left center;
+  }
+
+  .T { background: red; }
+  .N { background: lime; }
+  .B { background: cyan; }
+
+  @keyframes rotate {
+    from { transform: rotateX(20deg) rotateY(0deg); }
+    to   { transform: rotateX(20deg) rotateY(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="point" id="p">
+    <div class="vec T" id="T"></div>
+    <div class="vec N" id="N"></div>
+    <div class="vec B" id="B"></div>
+  </div>
+</div>
+
+<script>
+let t = 0;
+
+function animate() {
+  t += 0.03;
+
+  // مسیر مارپیچ
+  const x = 80 * Math.cos(t);
+  const y = 80 * Math.sin(t);
+  const z = t * 10;
+
+  const p = document.getElementById("p");
+  p.style.transform =
+    `translate3d(${x}px, ${y}px, ${z}px)`;
+
+  // بردارها (تقریبی – نمایشی)
+  document.getElementById("T").style.transform =
+    `rotateZ(${t}rad)`;
+
+  document.getElementById("N").style.transform =
+    `rotateZ(${t + Math.PI/2}rad)`;
+
+  document.getElementById("B").style.transform =
+    `rotateY(90deg) rotateZ(${t}rad)`;
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
